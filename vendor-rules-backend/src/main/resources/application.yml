@@ -1,0 +1,55 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: vendor-rules-engine
+  
+  # MongoDB Configuration
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/vendor_rules_db
+      # For MongoDB Atlas or remote MongoDB, use:
+      # uri: mongodb+srv://username:password@cluster.mongodb.net/vendor_rules_db?retryWrites=true&w=majority
+      
+  # Jackson Configuration for JSON
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    deserialization:
+      fail-on-unknown-properties: false
+    default-property-inclusion: non_null
+  
+# Logging Configuration
+logging:
+  level:
+    root: INFO
+    com.vendor.rules: DEBUG
+    org.springframework.data.mongodb: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# Application-specific Configuration
+app:
+  cors:
+    allowed-origins: "*"
+    allowed-methods: "GET,POST,PUT,DELETE,PATCH,OPTIONS"
+    allowed-headers: "*"
+  
+  # Default rule configuration
+  default-rule:
+    threshold: 3
+    operator: GREATER_THAN_OR_EQUAL
+
+# Actuator Configuration (for monitoring)
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
